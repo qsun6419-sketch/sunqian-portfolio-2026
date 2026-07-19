@@ -1,0 +1,88 @@
+/* ===== 全局基础样式：极简深色美术馆风 ===== */
+
+:root {
+  /* 设计变量：改背景色/文字色只需调整这里 */
+  --bg: #131313;
+  --bg-elevated: rgba(19, 19, 19, 0.68);
+  --text: #e8e6e3;
+  --text-muted: #8b8b8b;
+  --hairline: rgba(255, 255, 255, 0.08);
+  --accent: #d8d5d0;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden; /* 整站无滚动条 */
+}
+
+body {
+  /* 基底：极轻微径向渐变，中心略亮、四周略暗，营造空间纵深（无彩色） */
+  background:
+    radial-gradient(115% 85% at 50% 38%, #1b1b1b 0%, #151515 52%, var(--bg) 100%);
+  background-color: var(--bg);
+  color: var(--text);
+  font-family:
+    'Helvetica Neue',
+    'PingFang SC',
+    'Microsoft YaHei',
+    -apple-system,
+    'Segoe UI',
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  /* 全局禁止文字选择，翻页书阅读体验更接近实体书 */
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* 极轻微噪点（不刺眼，仅增加颗粒质感，透明度 0.03 量级） */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.032;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* 极轻微暗角，强化纵深 */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  background: radial-gradient(ellipse at center, transparent 52%, rgba(0, 0, 0, 0.38) 100%);
+}
+
+button {
+  font-family: inherit;
+  color: inherit;
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+}
+
+img {
+  /* 禁止图片原生拖拽，避免与翻页拖拽冲突 */
+  -webkit-user-drag: none;
+}
+
+/* 尊重系统的「减弱动态效果」设置 */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
