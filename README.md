@@ -62,24 +62,40 @@ npm run preview    # 本地预览构建产物
 
 ## 五、部署
 
-### Vercel
+### GitHub Pages（本项目当前部署方式）
 
-1. 把项目推送到 Git 仓库，在 Vercel 导入该仓库；
-2. Framework Preset 选 **Vite**，Build Command `npm run build`，Output Directory `dist`；
-3. 点击 Deploy 即可（无需额外配置，静态站点）。
+**本项目已部署到 GitHub Pages**：
 
-### Netlify
+- 在线地址：<https://qsun6419-sketch.github.io/sunqian-portfolio-2026/>
+- 仓库地址：<https://github.com/qsun6419-sketch/sunqian-portfolio-2026>
+- 说明：`main` 分支存放源码，`gh-pages` 分支存放 `dist/` 构建产物；`vite.config.ts` 已设置 `base: '/sunqian-portfolio-2026/'`，页面图片与 PDF 均使用相对路径，子路径下可正常访问。
 
-1. 在 Netlify 选择 **Add new site → Import an existing project**；
-2. Build command 填 `npm run build`，Publish directory 填 `dist`；
-3. Deploy。或本地 `npx netlify deploy --prod --dir=dist`。
+**以后更新作品的步骤**：
 
-### GitHub Pages
+```bash
+# 1. 替换 public/source/portfolio.pdf 后重新拆分（如只是改代码/样式可跳过）
+npm run process-pdf
 
-1. `npm run build` 得到 `dist/`；
-2. 由于 Pages 默认部署在 `/<仓库名>/` 子路径，需要在 `vite.config.ts` 中加 `base: '/<仓库名>/'` 后重新构建（部署到自定义域名根路径则不需要）；
-3. 安装 `gh-pages`：`npm i -D gh-pages`，然后 `npx gh-pages -d dist`；
-4. 在仓库 Settings → Pages 选择 `gh-pages` 分支。
+# 2. 提交源码到 main 分支
+git add -A && git commit -m "更新内容" && git push origin main
+
+# 3. 重新构建并把 dist/ 推到 gh-pages 分支
+npm run build
+git worktree add --detach ../.tmp-gh-pages
+cd ../.tmp-gh-pages && git checkout gh-pages
+git rm -rf . > /dev/null 2>&1
+cp -r ../portfolio-flipbook/dist/* . && touch .nojekyll
+git add -A && git commit -m "更新部署产物" && git push origin gh-pages
+cd ../portfolio-flipbook && git worktree remove ../.tmp-gh-pages --force
+```
+
+推送后约 1–2 分钟线上自动更新。
+
+### 部署到其他平台（备选）
+
+**Vercel**：导入仓库 → Framework 选 Vite → Build Command `npm run build` → Output `dist`（部署到根路径时记得把 `vite.config.ts` 的 `base` 改回 `'/'`）。
+
+**Netlify**：Build command `npm run build`，Publish directory `dist`（同样需把 `base` 改回 `'/'`），或本地 `npx netlify deploy --prod --dir=dist`。
 
 ## 六、常用自定义
 
