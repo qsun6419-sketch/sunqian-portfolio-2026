@@ -131,10 +131,11 @@ async function main() {
     await halfImage.clone().webp({ quality: 90 }).toFile(path.join(PAGES_DIR, pageFile));
     await halfImage.clone().resize({ width: THUMB_WIDTH }).webp({ quality: 80 }).toFile(path.join(THUMBS_DIR, thumbFile));
 
+    // 注意：使用相对路径（不带前导 /），保证部署到子路径（如 GitHub Pages /仓库名/）时资源可访问
     pageEntries.push({
       index,
-      src: `/pages/${pageFile}`,
-      thumbnail: `/thumbnails/${thumbFile}`,
+      src: `pages/${pageFile}`,
+      thumbnail: `thumbnails/${thumbFile}`,
       role, // cover | inner | back
     });
     process.stdout.write(`\r输出单页 ${index}/${totalSinglePages}（${role}）`);

@@ -147,7 +147,7 @@ export default function BookControls({
         <a
           className="icon-button"
           aria-label="下载原始 PDF"
-          href="/source/portfolio.pdf"
+          href="source/portfolio.pdf"
           download={siteConfig.pdfFileName}
         >
           {icons.download}
